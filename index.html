@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PT Guna Raya Teknik — jual, pasang, dan servis AC di seluruh Indonesia. Unit Daikin, Gree, Panasonic, LG & Mitsubishi Electric bergaransi resmi, teknisi bersertifikat, harga transparan.">
+  <meta name="theme-color" content="#0F172A">
+  <title>PT Guna Raya Teknik — Instalasi, Servis & Penjualan AC Seluruh Indonesia</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230284C7'/%3E%3Cpath d='M8 14h16M8 14a5 5 0 0 0 7 5M16 14a5 5 0 0 0 6 4M8 10h16' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke konten utama</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="PT Guna Raya Teknik — kembali ke atas">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9h16"/><path d="M4 9a5.5 5.5 0 0 0 7.3 5.2"/><path d="M12 9a5.5 5.5 0 0 0 6.6 4.4"/><path d="M4 5.5h16"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">PT Guna Raya Teknik</span>
+          <span class="brand-sub">HVAC Contractor · Indonesia</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Buka menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="#showcase">Produk &amp; Jasa</a></li>
+          <li><a href="#tentang">Tentang Kami</a></li>
+          <li><a href="#blog">Artikel &amp; Tips</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <div class="cart-wrap">
+          <button class="btn btn-ghost btn-sm" id="cart-toggle" aria-expanded="false" aria-controls="cart-panel" aria-label="Buka daftar permintaan">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16l-1.5 9h-13z"/><path d="M6 15a2 2 0 0 0 0 4h1"/></svg>
+            <span class="btn-label">Permintaan</span>
+          </button>
+          <span class="cart-badge" id="cart-count" hidden>0</span>
+        </div>
+        <a class="btn btn-urgent" href="https://wa.me/6281290001234?text=Halo%20PT%20Guna%20Raya%20Teknik%2C%20saya%20ingin%20memesan%20teknisi." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm-2.2 12.3H9a6.5 6.5 0 0 1-2.8-2.8c-.3-.7-.2-1.4.2-2l.8-1 .9 1.7-.7.9c.2.5.6 1 1 1.4l.4.4 1-.7 1.7.8-.4 1Zm6.9-6.9-1 1.7.7.9a4.7 4.7 0 0 1-1.4 1.4l.8-1.7-1.7-.8.4-1h1a6.5 6.5 0 0 1 2.1 1.2c-.3-.7-.2-1.4.2-2l.8-1Z"/></svg>
+          <span class="btn-label">Pesan Teknisi</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Cart / request list panel -->
+    <div class="cart-panel" id="cart-panel" role="region" aria-label="Daftar permintaan">
+      <div class="cart-head">
+        <h3>Daftar Permintaan</h3>
+        <button class="modal-close" id="cart-close" aria-label="Tutup daftar permintaan">✕</button>
+      </div>
+      <p class="cart-empty-note" id="cart-empty">Daftar permintaan Anda masih kosong. Tambahkan unit atau jasa dari katalog di bawah.</p>
+      <ul class="cart-list" id="cart-list"></ul>
+      <div class="cart-foot">
+        <div class="cart-total-row"><span>Total estimasi</span><span id="cart-total">Rp 0</span></div>
+        <a class="btn btn-solid" id="cart-checkout" href="#" target="_blank" rel="noopener">Kirim via WhatsApp</a>
+        <button class="btn btn-danger btn-sm" id="cart-clear">Kosongkan daftar</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <span id="top"></span>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="kicker">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2 14.9 8.6 22 9.3l-5.4 4.7 1.6 7L12 17.5 5.8 21l1.6-7L2 9.3l7.1-.7z"/></svg>
+            Jaringan teknisi 38 provinsi
+          </span>
+          <h1 id="hero-title">Solusi Instalasi, Servis &amp; Penjualan AC Terpercaya di Seluruh Indonesia.</h1>
+          <p class="hero-sub">Dari hunian pribadi hingga gedung komersial, teknisi bersertifikat kami siap memberikan kesejukan optimal dengan garansi resmi. Dapatkan unit AC bergaransi dan layanan perawatan transparan di kota Anda.</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid btn-lg" href="https://wa.me/6281290001234?text=Halo%20PT%20Guna%20Ray%20Teknik%2C%20saya%20ingin%20konsultasi%20dan%20menjadwalkan%20survei." target="_blank" rel="noopener">Konsultasi &amp; Jadwalkan</a>
+            <a class="btn btn-ghost btn-lg" href="#showcase">Lihat Katalog AC</a>
+          </div>
+          <div class="hero-trust">
+            <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Garansi pengerjaan</span>
+            <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Unit 100% original</span>
+            <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Survei gratis</span>
+          </div>
+
+          <!-- BTU estimator -->
+          <form class="estimator" id="btu-form" novalidate>
+            <h2>Kalkulator Kebutuhan PK</h2>
+            <p>Hitung estimasi kapasitas AC untuk ruangan Anda sebelum memesan.</p>
+            <div class="field">
+              <label for="btu-area">Luas ruangan (m²)</label>
+              <input id="btu-area" type="number" min="1" max="500" inputmode="numeric" placeholder="mis. 12" required>
+            </div>
+            <div class="field">
+              <label for="btu-ceiling">Tinggi plafon (m)</label>
+              <input id="btu-ceiling" type="number" min="2" max="8" step="0.5" value="3" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label>Kena matahari langsung?</label>
+              <select name="sun" aria-label="Ruangan terkena matahari langsung">
+                <option value="0">Tidak</option>
+                <option value="1">Ya (facing barat/selatan)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="btu-people">Jumlah orang</label>
+              <input id="btu-people" name="people" type="number" min="1" max="40" value="2" inputmode="numeric">
+            </div>
+            <button class="btn btn-dark" type="submit">Hitung</button>
+            <p id="btu-result" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-3d" id="hero-3d" role="img" aria-label="Visual 3D unit pendingin dengan partikel aliran udara yang beranimasi"></div>
+          <div class="float-stat stat-1" data-reveal>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <span><strong>38 Provinsi</strong><small>Terjangkau layanan</small></span>
+          </div>
+          <div class="float-stat stat-2" data-reveal>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 4v10l-7 4-7-4V7z"/><path d="M12 12l7-4M12 12v9M12 12 5 8"/></svg>
+            <span><strong>Garansi Instalasi</strong><small>90 hari pengerjaan</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="features-title">Mengapa Memilih PT Guna Raya Teknik</h2>
+          <p>Tiga alasan pelanggan rumahan, ritel, dan kontraktor gedung mempercayakan kesejukan ruangan mereka kepada kami.</p>
+        </div>
+        <div class="bento">
+          <article class="bento-card" data-reveal>
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/></svg>
+            </span>
+            <h3>Jangkauan Seluruh Indonesia</h3>
+            <p>Jaringan teknisi siap melayani berbagai kota besar hingga daerah — dari Medan hingga Jayapura, satu standar kualitas yang sama.</p>
+          </article>
+          <article class="bento-card" data-reveal>
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 5 8 8 8 8s8-3 8-8V7z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3>Teknisi Bersertifikat &amp; Bergaransi</h3>
+            <p>Standar SOP instalasi pabrik, alat lengkap, dan garansi pengerjaan. Setiap pekerjaan terdokumentasi dan bisa diaudit kapan saja.</p>
+          </article>
+          <article class="bento-card" data-reveal>
+            <span class="bento-icon alt" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h10M7 11h10"/></svg>
+            </span>
+            <h3>Harga Transparan &amp; Unit Resmi</h3>
+            <p>100% produk original bergaransi resmi brand, tanpa biaya tersembunyi. Penawaran rinci dikirim sebelum pekerjaan dimulai.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COVERAGE (dark) ================= -->
+    <section class="coverage" id="tentang" aria-labelledby="coverage-title">
+      <div class="container coverage-grid">
+        <div data-reveal>
+          <h2 id="coverage-title">Satu Kontraktor, Melayani Seluruh Indonesia</h2>
+          <p>PT Guna Raya Teknik adalah kontraktor dan penjual HVAC terpercaya untuk klien hunian, komersial, dan industri. Kami melayani <strong>seluruh Indonesia</strong> — mulai dari pemasangan satu unit AC rumahan sampai desain sistem VRV gedung bertingkat.</p>
+          <p>Kami adalah mitra penjualan resmi brand besar: Daikin, Gree, Panasonic, LG, dan Mitsubishi Electric. Setiap unit yang kami pasang disertai garansi resmi pabrik dan garansi pengerjaan dari tim kami sendiri.</p>
+          <div class="coverage-stat"><strong>212+</strong><span>proyek &amp; pekerjaan diselesaikan tahun ini</span></div>
+        </div>
+        <ul class="coverage-list" data-reveal>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span><strong>Hunian &amp; Apartemen</strong> — pasang baru, pindah unit, perawatan rutin.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span><strong>Kantor &amp; Ritel</strong> — cassette, ducted, kontrak maintenance bulanan.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span><strong>Industri &amp; Gedung</strong> — VRV/VRF multi-zona, komisioning &amp; as-built drawing.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span><strong>Hotline Darurat</strong> — tersedia 24 jam untuk pelanggan kontrak.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= SHOWCASE ================= -->
+    <section class="showcase" id="showcase" aria-labelledby="showcase-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="showcase-title">Katalog Unit AC &amp; Jasa</h2>
+          <p>Pilih unit atau layanan, lalu kirim daftar permintaan Anda melalui WhatsApp — tim kami membalas dengan penawaran resmi.</p>
+        </div>
+        <div class="showcase-bar" data-reveal>
+          <div class="filter-tabs" role="tablist" aria-label="Filter katalog">
+            <button class="filter-tab is-active" role="tab" aria-selected="true" data-filter="semua">Semua</button>
+            <button class="filter-tab" role="tab" aria-selected="false" data-filter="unit">Unit AC</button>
+            <button class="filter-tab" role="tab" aria-selected="false" data-filter="service">Jasa Instalasi &amp; Servis</button>
+          </div>
+          <div class="search-field">
+            <label class="skip-link" for="showcase-search">Cari katalog</label>
+            <input id="showcase-search" type="search" placeholder="Cari: Daikin, cuci AC, VRV…" aria-label="Cari di katalog">
+          </div>
+        </div>
+        <div class="card-grid" id="showcase-grid" aria-live="polite" aria-busy="true"></div>
+        <div class="empty-state" id="showcase-empty" hidden>
+          <strong>Tidak ada item yang cocok</strong>
+          Coba kata kunci lain, atau pilih tab "Semua" untuk melihat seluruh katalog.
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="testimonials-title">Kata Pelanggan Kami</h2>
+          <p>Cerita dari pelanggan di tiga kota berbeda — Jakarta, Surabaya, dan Makassar.</p>
+        </div>
+        <div class="card-grid" id="testimonial-grid"></div>
+        <p class="demo-note">*Konten demonstrasi untuk keperluan pratinjau portofolio, bukan ulasan terverifikasi.</p>
+      </div>
+    </section>
+
+    <!-- ================= BLOG ================= -->
+    <section id="blog" aria-labelledby="blog-title" style="background:linear-gradient(180deg,#EDF2F7 0%,#F8FAFC 100%)">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="blog-title">Artikel &amp; Tips Perawatan</h2>
+          <p>Wawasan teknis sehari-hari dari teknisi lapangan kami — klik artikel untuk membaca selengkapnya.</p>
+        </div>
+        <div class="card-grid" id="blog-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#top" aria-label="PT Guna Raya Teknik">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16"/><path d="M4 9a5.5 5.5 0 0 0 7.3 5.2"/><path d="M12 9a5.5 5.5 0 0 0 6.6 4.4"/><path d="M4 5.5h16"/></svg>
+            </span>
+            <span>
+              <span class="brand-name">PT Guna Raya Teknik</span>
+              <span class="brand-sub">HVAC Contractor · Indonesia</span>
+            </span>
+          </a>
+          <p style="margin-top:1rem;font-size:.9rem">Pusat layanan nasional dengan jaringan teknisi di puluhan kota — Surabaya, Medan, Makassar, Balikpapan, hingga Jayapura. Satu standar kualitas untuk seluruh Indonesia.</p>
+        </div>
+        <div>
+          <h3>Hubungi Kami</h3>
+          <ul class="footer-contact">
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.3-7-11a7 7 0 1 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Jl. Teknik Raya No. 88, Pulogadung, Jakarta Timur 13960<br><small>(Kantor Pusat Indonesia)</small></span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16l-1.5 9h-13z"/><path d="M6 15a2 2 0 0 0 0 4h1"/></svg><span>Hotline/WhatsApp: +62 812-9000-1234</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>info@gunarayateknik.co.id</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span>Jam Operasional: Senin–Sabtu 08.00–17.00 WIB<br><small>Hotline darurat 24 jam</small></span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Navigasi</h3>
+          <ul>
+            <li><a href="#showcase">Produk &amp; Jasa</a></li>
+            <li><a href="#tentang">Tentang Kami</a></li>
+            <li><a href="#blog">Artikel &amp; Tips</a></li>
+            <li><a href="#top">Kembali ke Atas</a></li>
+            <li><a href="./admin.html">Admin Portal</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 PT Guna Raya Teknik. Seluruh Hak Cipta Dilindungi.</span>
+        <span>Situs demonstrasi — data &amp; ulasan bersifat contoh.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= POST MODAL ================= -->
+  <dialog class="modal" id="post-modal" aria-labelledby="post-modal-title">
+    <div class="modal-head">
+      <h2 id="post-modal-title">Judul Artikel</h2>
+      <button class="modal-close" aria-label="Tutup artikel">✕</button>
+    </div>
+    <div class="modal-meta" id="post-modal-meta"></div>
+    <div class="modal-body" id="post-modal-body"></div>
+  </dialog>
+
+  <!-- Vendor: Three.js from CDN (single script tag; site works fully without it) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer></script>
+  <script src="./js/data.js" defer></script>
+  <script src="./js/app.js" defer></script>
+  <script src="./js/three-bg.js" defer></script>
+</body>
+</html>

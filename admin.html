@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portal Admin (demo) PT Guna Raya Teknik — kelola katalog produk, jasa, dan artikel.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0F172A">
+  <title>Admin Portal — PT Guna Raya Teknik (Demo)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M8 14h16M8 14a5 5 0 0 0 7 5M16 14a5 5 0 0 0 6 4M8 10h16' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke konten utama</a>
+
+  <p class="admin-banner" role="note">
+    ⚠️ <strong>Mode demonstrasi.</strong> Login ini bukan autentikasi aman untuk produksi — kredensial tersimpan di browser dan data hanya hidup di localStorage perangkat ini. Jangan gunakan kata sandi asli Anda.
+  </p>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Kembali ke situs publik PT Guna Raya Teknik">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16"/><path d="M4 9a5.5 5.5 0 0 0 7.3 5.2"/><path d="M12 9a5.5 5.5 0 0 0 6.6 4.4"/><path d="M4 5.5h16"/></svg>
+        </span>
+        <span>
+          <span class="brand-name">Admin Portal</span>
+          <span class="brand-sub">PT Guna Raya Teknik · Demo</span>
+        </span>
+      </a>
+      <div class="header-cta">
+        <a class="btn btn-ghost btn-sm" href="./index.html">← Situs Publik</a>
+        <button class="btn btn-danger btn-sm" id="btn-logout" hidden>Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= LOGIN VIEW ================= -->
+    <div id="login-view" class="login-wrap">
+      <div class="login-card">
+        <h1>Masuk Admin Portal</h1>
+        <p class="lead">Kelola katalog unit AC, jasa servis, dan artikel blog situs publik.</p>
+        <form id="login-form" novalidate>
+          <div class="form-grid" style="padding:0">
+            <div class="field">
+              <label for="login-email">Email</label>
+              <input id="login-email" type="email" autocomplete="username" value="admin@gunarayateknik.co.id" required>
+            </div>
+            <div class="field">
+              <label for="login-pass">Kata Sandi</label>
+              <input id="login-pass" type="password" autocomplete="current-password" required>
+            </div>
+            <p class="login-error" id="login-error" role="alert" hidden></p>
+            <button class="btn btn-solid btn-lg" type="submit">Masuk</button>
+          </div>
+        </form>
+        <p class="login-hint">Kredensial demo: <strong>admin@gunarayateknik.co.id</strong> / <strong>admin123</strong></p>
+      </div>
+    </div>
+
+    <!-- ================= DASHBOARD VIEW ================= -->
+    <div id="dashboard-view" class="admin-shell container" hidden>
+      <div class="admin-topbar">
+        <h1>Dashboard Admin</h1>
+        <p style="margin:0;font-size:.85rem;color:var(--text-muted)">Login sebagai <strong id="admin-email">—</strong></p>
+      </div>
+
+      <div class="admin-tabs" role="tablist" aria-label="Bagian admin">
+        <button class="admin-tab is-active" role="tab" aria-selected="true" data-tab="panel-products">Produk &amp; Jasa</button>
+        <button class="admin-tab" role="tab" aria-selected="false" data-tab="panel-posts">Microblog</button>
+      </div>
+
+      <!-- ===== PRODUCTS PANEL ===== -->
+      <section class="admin-panel" id="panel-products" style="margin-top:1rem" aria-label="Kelola produk dan jasa">
+        <div class="panel-bar">
+          <div>
+            <h2>Katalog Produk &amp; Jasa</h2>
+            <p>Perubahan langsung tampil di index.html (data localStorage bersama).</p>
+          </div>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <button class="btn btn-solid btn-sm" id="btn-add-product">+ Tambah Item</button>
+            <button class="btn btn-ghost btn-sm" id="btn-reset">Reset ke Data Demo</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="crud">
+            <thead>
+              <tr>
+                <th scope="col">Pratinjau</th>
+                <th scope="col">Judul</th>
+                <th scope="col">Kapasitas</th>
+                <th scope="col">Harga</th>
+                <th scope="col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+          <p class="empty-row" id="products-empty" hidden>Katalog kosong — klik “Tambah Item” atau “Reset ke Data Demo”.</p>
+        </div>
+      </section>
+
+      <!-- ===== POSTS PANEL ===== -->
+      <section class="admin-panel" id="panel-posts" style="margin-top:1rem" aria-label="Kelola artikel blog" hidden>
+        <div class="panel-bar">
+          <div>
+            <h2>Microblog / Artikel</h2>
+            <p>3 artikel terbaru tampil di bagian “Artikel &amp; Tips” situs publik.</p>
+          </div>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <button class="btn btn-solid btn-sm" id="btn-add-post">+ Tulis Artikel</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="crud">
+            <thead>
+              <tr>
+                <th scope="col">Judul &amp; Meta</th>
+                <th scope="col">Ringkasan</th>
+                <th scope="col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="posts-tbody"></tbody>
+          </table>
+          <p class="empty-row" id="posts-empty" hidden>Belum ada artikel — tulis yang pertama!</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" style="padding:1.6rem 0">
+    <div class="container footer-bottom" style="margin:0;padding:0">
+      <span>© 2026 PT Guna Raya Teknik — Admin Portal (demo, localStorage only).</span>
+      <span><a href="./index.html">← Kembali ke situs publik</a></span>
+    </div>
+  </footer>
+
+  <!-- ================= PRODUCT MODAL ================= -->
+  <dialog class="modal" id="product-modal" aria-labelledby="product-modal-title">
+    <div class="modal-head">
+      <h2 id="product-modal-title">Tambah Produk / Jasa</h2>
+      <button class="modal-close" type="button" id="product-cancel" aria-label="Tutup form">✕</button>
+    </div>
+    <form id="product-form" novalidate>
+      <p class="form-error" id="product-error" role="alert" hidden></p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="f-p-title">Judul *</label>
+          <input id="f-p-title" type="text" maxlength="120" placeholder="mis. AC Split Inverter 1 PK — Daikin" required>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-p-cat">Kategori *</label>
+            <select id="f-p-cat">
+              <option value="unit">Unit AC</option>
+              <option value="service">Jasa Servis</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-p-price">Harga (Rp) *</label>
+            <input id="f-p-price" type="number" min="1" step="1000" inputmode="numeric" placeholder="mis. 4899000" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-p-brand">Merek / Spesifikasi</label>
+          <input id="f-p-brand" type="text" maxlength="120" placeholder="mis. Daikin FTV35AXV14, Inverter, R32">
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-p-capacity">Kapasitas (PK)</label>
+            <input id="f-p-capacity" type="text" maxlength="40" placeholder="mis. 1 PK (± 9.000 BTU/h)">
+          </div>
+          <div class="field">
+            <label for="f-p-badge">Label badge</label>
+            <input id="f-p-badge" type="text" maxlength="20" placeholder="mis. Best Seller">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-p-image">Gambar preset</label>
+            <select id="f-p-image">
+              <option value="ac-split">AC Split (dinding)</option>
+              <option value="ac-cassette">AC Cassette (plafon)</option>
+              <option value="ac-vrv">Sistem VRV/VRF</option>
+              <option value="service-clean">Jasa Cuci AC</option>
+              <option value="service-install">Jasa Pasang AC</option>
+              <option value="service-repair">Jasa Perbaikan/Freon</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Pratinjau</label>
+            <div class="preset-preview" id="f-p-preview" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-p-desc">Deskripsi</label>
+          <textarea id="f-p-desc" rows="3" maxlength="400" placeholder="Deskripsi singkat yang tampil di kartu katalog…"></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-solid" type="submit">Simpan Item</button>
+        <button class="btn btn-ghost" type="button" id="product-cancel2">Batal</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ================= POST MODAL ================= -->
+  <dialog class="modal" id="post-modal" aria-labelledby="post-modal-title">
+    <div class="modal-head">
+      <h2 id="post-modal-title">Tulis Artikel Baru</h2>
+      <button class="modal-close" type="button" id="post-cancel" aria-label="Tutup form">✕</button>
+    </div>
+    <form id="post-form" novalidate>
+      <p class="form-error" id="post-error" role="alert" hidden></p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="f-b-title">Judul *</label>
+          <input id="f-b-title" type="text" maxlength="140" placeholder="mis. Cara Merawat AC Musim Hujan" required>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-b-cat">Kategori</label>
+            <select id="f-b-cat">
+              <option>Tips Perawatan</option>
+              <option>Proyek &amp; Update</option>
+              <option>Edukasi HVAC</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-b-date">Tanggal</label>
+            <input id="f-b-date" type="date">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-b-summary">Ringkasan *</label>
+          <textarea id="f-b-summary" rows="2" maxlength="200" placeholder="Satu-dua kalimat yang tampil di kartu artikel…"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-b-content">Isi artikel * (pisahkan paragraf dengan baris kosong)</label>
+          <textarea id="f-b-content" rows="9" placeholder="Tulis isi artikel lengkap di sini…"></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-solid" type="submit">Simpan Artikel</button>
+        <button class="btn btn-ghost" type="button" id="post-cancel2">Batal</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./js/data.js" defer></script>
+  <script src="./js/admin.js" defer></script>
+</body>
+</html>

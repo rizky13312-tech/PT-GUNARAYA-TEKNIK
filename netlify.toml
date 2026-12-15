@@ -1,0 +1,12 @@
+# Netlify — situs statis, tanpa build step
+[build]
+  publish = "."
+
+# Security headers dasar
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
